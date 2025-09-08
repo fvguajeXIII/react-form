@@ -27,32 +27,37 @@ function App() {
   };
 
   return (
-    <>
-      <h1>Lista Articoli</h1>
-      <form onSubmit={handleSubmit} style={{ marginBottom: '1rem' }}>
-        <input
-          type="text"
-          value={newTitle}
-          onChange={e => setNewTitle(e.target.value)}
-          placeholder="Titolo nuovo articolo"
-        />
-        <button type="submit">Aggiungi</button>
+    <div className="container py-4">
+      <h1 className="mb-4 text-center">Lista Articoli</h1>
+      <form onSubmit={handleSubmit} className="mb-4 row g-2 justify-content-center">
+        <div className="col-auto">
+          <input
+            type="text"
+            value={newTitle}
+            onChange={e => setNewTitle(e.target.value)}
+            placeholder="Titolo nuovo articolo"
+            className="form-control"
+          />
+        </div>
+        <div className="col-auto">
+          <button type="submit" className="btn btn-primary">Aggiungi</button>
+        </div>
       </form>
-      <ul>
+      <ul className="list-group">
         {articles.map(article => (
-          <li key={article.id} style={{ display: 'flex', alignItems: 'center' }}>
-            <span style={{ flexGrow: 1 }}>{article.title}</span>
+          <li key={article.id} className="list-group-item d-flex justify-content-between align-items-center">
+            <span>{article.title}</span>
             <button
               onClick={() => handleDelete(article.id)}
-              style={{ marginLeft: '0.5rem', background: 'none', border: 'none', cursor: 'pointer', color: 'red', fontSize: '1.2rem' }}
+              className="btn btn-outline-danger btn-sm"
               title="Elimina articolo"
             >
-              🗑️
+              <span aria-hidden="true">🗑️</span>
             </button>
           </li>
         ))}
       </ul>
-    </>
+    </div>
   )
 }
 
